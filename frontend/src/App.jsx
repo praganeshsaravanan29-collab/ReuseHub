@@ -21,6 +21,7 @@ import Reportmanagemnt from './adminloginppage/reportmanagement.jsx'
 import Usermanagement from './adminloginppage/usermanagement.jsx'
 import Registeradmin from './components/registeradmin.jsx'
 import { ToastContainer } from 'react-toastify'
+import Reusehubloginpage from './reusehub/loginpage.jsx'
 
 function App() {
   return (
@@ -38,7 +39,8 @@ function App() {
               <Route path="/registers" element={<Registers />} />
               <Route path="/registeradmin" element={<Registeradmin />} />
               <Route path="/adminloginpage" element={<Adminlogin />} />
-               
+              <Route path="/reusehublogin" element={<Reusehubloginpage />} />
+
               <Route path="/admin" element={<Admin/>}>
                   <Route path="admindashboard" element={<Admindashboard/>} />
                    <Route path="adminprofile" element={<Adminprofile/>} />
