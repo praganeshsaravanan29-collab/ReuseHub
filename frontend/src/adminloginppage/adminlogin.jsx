@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 function Adminlogin() {
     const[remember,setRemember]=useState("");
@@ -14,11 +14,24 @@ function handlechange(e) {
       [e.target.name]: e.target.value
     })
   }
+
+const navigate=useNavigate();
   
+const location=useLocation();
+const regdata=location.state;
 
   const handleSubmit=(e)=>{
     e.preventDefault();
+
     console.log(adminlogindata.email)
+    console.log(regdata.name)
+    if(adminlogindata.password===regdata.password && adminlogindata.email===regdata.email){
+        alert("login successfull")
+        navigate("/admin",{state:adminlogindata})
+
+    }else{
+      alert("data unmatched")
+    }
     
   }
   
@@ -51,7 +64,7 @@ function handlechange(e) {
 
         <div className="text-center mt-4">
           <p>Don't have an account?</p>
-    
+          <Link to="/registeradmin" className="text-blue-500 hover:underline">Register Here</Link>
         </div>
 
       </div>

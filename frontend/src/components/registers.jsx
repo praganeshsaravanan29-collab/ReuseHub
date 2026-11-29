@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { registerschema } from "./registerschema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import { useEffect } from "react";
 
 function Registers() {
     const navigate = useNavigate();
@@ -9,6 +10,10 @@ function Registers() {
     const { register, handleSubmit, formState: { errors } } = useForm({
         resolver: zodResolver(registerschema)
     });
+
+    useEffect(()=>{
+        console.log("register page loaded")
+    },[])
 
     function onsubmitdata(data) {
         console.log(data);

@@ -1,8 +1,18 @@
-import { Link, Outlet } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, Outlet, useLocation } from "react-router-dom";
 
 function Adminlayout() {
+    const location=useLocation();
+    const logdata=location.state;
+
+    useEffect(()=>{
+    console.log(logdata?.email)
+    },)
+      
+    
+
     return (  
-        <p>
+       < div>
             <nav>
                 <Link to={"admindashboard"}>admindashboard</Link><br/>
                 <Link to={"adminprofile"}>adminprofile</Link><br/>
@@ -13,7 +23,9 @@ function Adminlayout() {
                 <Link to={"usermanagement"}>usermanagement</Link><br/>
             </nav>
             <Outlet></Outlet>
-        </p>
+
+
+        </div>
     );
 }
 

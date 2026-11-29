@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
+import {toast} from "react-toastify";
 function LoginPage() {
   //const [email, setEmail] = useState("")
   //const [pass, setPass] = useState("")
@@ -19,7 +20,7 @@ function LoginPage() {
       [e.target.name]: e.target.value
     })
   }
-  
+ 
   const location=useLocation();
   const regdata=location.state;
 const navigate=useNavigate();
@@ -28,10 +29,10 @@ const navigate=useNavigate();
     console.log(logindata.email, logindata.password,remember)
     console.log(regdata.name)
     if(logindata.email===regdata.email && logindata.password===regdata.password){
-      alert("login successful")
+      toast.success("login successful")
     navigate("/mainpage",{state:logindata})
     }else{
-      alert("data unmatched")
+      toast.error("data unmatched")
     }
   }
 
@@ -65,6 +66,7 @@ const navigate=useNavigate();
           <p>Don't have an account?</p>
           <Link to="/registers" className="text-blue-500 hover:underline">Register Here</Link>
         </div>
+       
 
       </div>
     </div>

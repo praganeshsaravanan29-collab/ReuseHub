@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
-
+import "react-toastify/dist/ReactToastify.css";
 import LoginPage from './customerloginpage/loginpage.jsx'
 import Requestpage from './customerloginpage/requestpage.jsx'
 import Reusepage from './customerloginpage/reusepage.jsx'
@@ -19,6 +19,8 @@ import Exchangemanagement from './adminloginppage/exchangemanagement.jsx'
 import Productmanagement from './adminloginppage/productmanagement.jsx'
 import Reportmanagemnt from './adminloginppage/reportmanagement.jsx'
 import Usermanagement from './adminloginppage/usermanagement.jsx'
+import Registeradmin from './components/registeradmin.jsx'
+import { ToastContainer } from 'react-toastify'
 
 function App() {
   return (
@@ -34,7 +36,9 @@ function App() {
              <Route path="/reusepage" element={<Reusepage />} />
              <Route path="/transactionmanagement" element={<Transactionmanagementpage />} />
               <Route path="/registers" element={<Registers />} />
+              <Route path="/registeradmin" element={<Registeradmin />} />
               <Route path="/adminloginpage" element={<Adminlogin />} />
+               
               <Route path="/admin" element={<Admin/>}>
                   <Route path="admindashboard" element={<Admindashboard/>} />
                    <Route path="adminprofile" element={<Adminprofile/>} />
@@ -45,6 +49,8 @@ function App() {
                         <Route path="usermanagement" element={<Usermanagement/>} />
               </Route>
       </Routes>
+       <ToastContainer
+    position="top-right" autoClose={3000} theme="colored" />
     </BrowserRouter>
   )
 }
