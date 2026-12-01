@@ -3,7 +3,8 @@ import { registerschema } from "./registerschema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useEffect } from "react";
-import API from "../components/api"
+import API from "../components/api";
+
 function Registers() {
     const navigate = useNavigate();
 
@@ -11,26 +12,39 @@ function Registers() {
         resolver: zodResolver(registerschema)
     });
 
-    useEffect(()=>{
-        console.log("register page loaded")
-    },[])
+    useEffect(() => {
+        console.log("register page loaded");
+    }, []);
 
-  const onsubmitdata = async(data)=> {
-        try{
-            console.log("try")
-            const response=await API.post("/api/users/registers",data)
-            console.log(response)
-            if(response.data.success===true){
-                alert("registered successfull")
-                navigate("/",{state:data})
+    const onsubmitdata = async (data) => {
+        try {
+            console.log("try");
+
+            const response = await API.post("/api/users/registers", data);
+
+            console.log(response);
+
+            if (response.data.success === true) {
+                alert("registered successfully");
+                navigate("/", { state: data });
             }
-        }catch(error){
-            console.log(error.response.data.message)
+
+        } catch (error) {
+            console.log("Error:", error);
+
+            if (error.response) {
+                console.log(error.response.data.message);
+            } else {
+                console.log("Server not responding");
+            }
         }
-    }
+    };
+
     return (
         <div className="p-5">
-            <h1 className="text-2xl font-bold text-blue-500 mb-4 text-center">Register</h1>
+            <h1 className="text-2xl font-bold text-blue-500 mb-4 text-center">
+                Register
+            </h1>
 
             <form onSubmit={handleSubmit(onsubmitdata)} className="flex flex-col gap-2">
 

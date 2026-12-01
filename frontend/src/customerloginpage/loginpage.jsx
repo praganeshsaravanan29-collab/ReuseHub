@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 import {toast} from "react-toastify";
+import API from '../components/api';
 function LoginPage() {
   //const [email, setEmail] = useState("")
   //const [pass, setPass] = useState("")
@@ -24,15 +25,22 @@ function LoginPage() {
   const location=useLocation();
   const regdata=location.state;
 const navigate=useNavigate();
-  const handleSubmit = (event) => {
-    event.preventDefault()
-    console.log(logindata.email, logindata.password,remember)
-    console.log(regdata.name)
-    if(logindata.email===regdata.email && logindata.password===regdata.password){
-      toast.success("login successful")
-    navigate("/mainpage",{state:logindata})
-    }else{
-      toast.error("data unmatched")
+ async function print(e) {
+    e.preventDefault();
+    try {
+      const response = await API.post("/api/users/loginuser", {
+        email: logindata.email,
+        password: logindata.password
+      });
+      if (response.data.success === true) {
+        alert("Login successful");
+        navigate("/mainpage", {
+          state: response.data.user
+        });
+      }
+    } catch (error) {
+      alert(error.response.data.message || "Login failed");
+      console.log(error.response?.data);
     }
   }
 
@@ -44,7 +52,7 @@ const navigate=useNavigate();
         <p className="text-gray-500 text-center mb-4">Give Products a Second Life.</p>
         <h2 className="text-center text-blue-500 mb-4">USER LOGIN</h2>
 
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={print}>
           <label className="block mb-1">Email Address</label>
 
           <input type="email" required placeholder="Enter your email" name="email" value={logindata.email} onChange={handlechange} className="border p-2 w-full mb-3" />
