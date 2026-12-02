@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-
 import {toast} from "react-toastify";
 import API from '../components/api';
 function LoginPage() {
@@ -33,13 +32,14 @@ const navigate=useNavigate();
         password: logindata.password
       });
       if (response.data.success === true) {
-        alert("Login successful");
+        localStorage.setItem("token",response.data.token)
+        toast.success("login successfull")
         navigate("/mainpage", {
           state: response.data.user
         });
       }
     } catch (error) {
-      alert(error.response.data.message || "Login failed");
+     toast.error(error.response?.data?.message || "Login failed");
       console.log(error.response?.data);
     }
   }

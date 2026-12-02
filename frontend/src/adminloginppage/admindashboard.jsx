@@ -7,8 +7,12 @@ function Admindashboard() {
     useEffect(() => {
         const getdata = async () => {
             try {
-                const response = await API.get("/api/users/getuser");
-
+                const token=localStorage.getItem("token")
+                const response = await API.get("/api/users/getuser",{
+                    headers:{
+                        Authorization:`Bearer ${token}`
+                    }
+                });
                 if (response.data.success === true) {
                     setUserdata(response.data.data);
                 }
