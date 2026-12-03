@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {toast} from "react-toastify";
 import API from '../components/api';
+import {jwtDecode} from 'jwt-decode';
+
 function LoginPage() {
   //const [email, setEmail] = useState("")
   //const [pass, setPass] = useState("")
@@ -27,16 +29,22 @@ const navigate=useNavigate();
  async function print(e) {
     e.preventDefault();
     try {
-      const response = await API.post("/api/users/loginuser", {
+      const response = await API.post("/api/auth/loginuser", {
         email: logindata.email,
         password: logindata.password
       });
       if (response.data.success === true) {
         localStorage.setItem("token",response.data.token)
+        const decode=jwtDecode(response.data.token)
+        if(decode.role=="admin"){
+          toast.success("adminlogin successfull")
+          navigate("/admin")
+        }else{
         toast.success("login successfull")
         navigate("/mainpage", {
           state: response.data.user
         });
+      }
       }
     } catch (error) {
      toast.error(error.response?.data?.message || "Login failed");
@@ -50,7 +58,7 @@ const navigate=useNavigate();
 
         <h1 className="text-blue-500 text-center text-xl">ReUseHub</h1>
         <p className="text-gray-500 text-center mb-4">Give Products a Second Life.</p>
-        <h2 className="text-center text-blue-500 mb-4">USER LOGIN</h2>
+        <h2 className="text-center text-blue-500 mb-4">LOGIN PAGE</h2>
 
         <form onSubmit={print}>
           <label className="block mb-1">Email Address</label>

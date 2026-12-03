@@ -1,12 +1,12 @@
 const authorizedrole=(...allowedRoles)=>{
     return(req,res,next)=>{
         if(!req.user){
-            return res.status("401").json({
+            return res.status(401).json({
                succes:false,
                message:"Authentication required" 
             })  
         }
-        if(!allowedRoles.include(req.user.role)){
+        if(!allowedRoles.includes(req.user.role)){
             return res.status(403).json({
                 success: false,
                 message: "you dont have permisson to access this resource" 

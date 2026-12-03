@@ -1,13 +1,13 @@
 const jwt=require("jsonwebtoken")
 const User=require("../models/user");
-const { model } = require("mongoose");
+
 
 const authmiddleware=async(req,res,next)=>{
     try{
-        const authheader=req.headers.Authorization;
+        const authheader=req.headers.authorization;
 
-        if(!authheader || !authheader.startWith("Bearer")){
-            return res.status.json({
+        if(!authheader || !authheader.startsWith("Bearer")){
+            return res.status(401).json({
                 success:false,
                 message:"Access denied,Token required"
             })
@@ -43,4 +43,4 @@ const authmiddleware=async(req,res,next)=>{
         })
     }
 }
-model.exports=authmiddleware
+module.exports = authmiddleware
